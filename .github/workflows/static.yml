@@ -1,43 +1,104 @@
-# Simple workflow for deploying static content to GitHub Pages
-name: Deploy static content to Pages
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Formulaire d'inscription Tournoi de Valorant</title>
 
-on:
-  # Runs on pushes targeting the default branch
-  push:
-    branches: ["main"]
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
 
-  # Allows you to run this workflow manually from the Actions tab
-  workflow_dispatch:
+            /* Image en arrière-plan */
+            background-image: url("valo.webp");
+            background-size: cover;        /* couvre tout l’écran */
+            background-position: center;   /* centre l’image */
+            background-repeat: no-repeat;  /* pas de répétition */
+            background-attachment: fixed;  /* effet fixe */
+        }
 
-# Sets permissions of the GITHUB_TOKEN to allow deployment to GitHub Pages
-permissions:
-  contents: read
-  pages: write
-  id-token: write
+        /* Boîte du formulaire avec fond semi-transparent */
+        .form-container {
+            background-color: rgba(0, 0, 0, 0.75);
+            color: white;
+            width: 400px;
+            padding: 20px;
+            margin: 50px auto;
+            border-radius: 10px;
+        }
 
-# Allow only one concurrent deployment, skipping runs queued between the run in-progress and latest queued.
-# However, do NOT cancel in-progress runs as we want to allow these production deployments to complete.
-concurrency:
-  group: "pages"
-  cancel-in-progress: false
+        input, select, textarea, button {
+            width: 100%;
+            padding: 8px;
+            margin-top: 5px;
+            margin-bottom: 10px;
+            border-radius: 5px;
+            border: none;
+        }
 
-jobs:
-  # Single deploy job since we're just deploying
-  deploy:
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-      - name: Setup Pages
-        uses: actions/configure-pages@v5
-      - name: Upload artifact
-        uses: actions/upload-pages-artifact@v3
-        with:
-          # Upload entire repository
-          path: '.'
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v4
+        button {
+            background-color: #dc143c;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #a10f2c;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="form-container">
+        <h2>Formulaire d'inscription Tournoi de Valorant</h2>
+
+        <form action="#" method="post">
+
+            <label>Nom *</label>
+            <input type="text" name="nom" required>
+
+            <label>Prénom *</label>
+            <input type="text" name="prenom" required>
+
+            <label>Adresse e-mail *</label>
+            <input type="email" name="email" required>
+
+            <label>Mot de passe *</label>
+            <input type="password" name="password" minlength="8" required>
+
+            <label>Sexe :</label><br>
+            <input type="radio" name="sexe" value="Homme"> Homme
+            <input type="radio" name="sexe" value="Femme"> Femme
+            <br><br>
+
+            <label>Pays :</label>
+            <select name="pays">
+                <option>France</option>
+                <option>Canada</option>
+                <option>Espagne</option>
+                <option>Maroc</option>
+            </select>
+
+            <label>Langues parlées :</label><br>
+            <input type="checkbox" name="langues"> Français
+            <input type="checkbox" name="langues"> Anglais
+            <input type="checkbox" name="langues"> Espagnol
+            <br><br>
+
+            <label>Message :</label>
+            <textarea name="message" rows="4"></textarea>
+
+            <input type="checkbox" name="conditions" required>
+            J'accepte les conditions d'utilisation *
+            <br><br>
+
+            <button type="submit">Envoyer</button>
+
+        </form>
+    </div>
+
+</body>
+</html>
